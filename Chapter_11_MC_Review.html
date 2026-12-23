@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hypothesis Tests for Means: Multiple-Choice Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --navy:#00274C; --maize:#FFCB05; --ucla:#2774AE;
+  --bg:#F3F6FA; --surface:#FFFFFF; --ink:#14233A; --muted:#55657C; --line:#D5DDE8;
+  --good:#1E7A46; --good-bg:#E5F4EA; --bad:#B3261E; --bad-bg:#FBEAE8;
+  --sel:#E8F0FA; --dot:#00274C; --bar:#9FB4CC;
+  --head-ink:#FFFFFF;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1726; --surface:#16233A; --ink:#E6ECF5; --muted:#A3B1C6; --line:#2C3D58;
+    --good:#5CCB8A; --good-bg:#143426; --bad:#F2867D; --bad-bg:#3A1B1B;
+    --sel:#1F3555; --dot:#FFCB05; --bar:#4F6E96; --navy:#00274C;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--maize);outline-offset:2px}
+
+header{background:var(--navy);color:var(--head-ink);padding:calc(18px + env(safe-area-inset-top,0px)) 24px 0;border-bottom:6px solid var(--maize)}
+.head-row{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:16px}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3.1rem);line-height:.95;margin:0;color:var(--maize);letter-spacing:.01em}
+.sub{margin:6px 0 0;color:#C9D6E6;font-size:.95rem}
+.score{display:flex;align-items:baseline;gap:10px}
+.score b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:2.6rem;line-height:1;color:var(--maize)}
+.score span{color:#C9D6E6;font-size:.95rem;max-width:20ch;line-height:1.25}
+
+.wrap{max-width:1180px;margin:0 auto;padding:24px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+nav.side{position:sticky;top:16px}
+.topic{margin-bottom:22px}
+.topic h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;margin:0 0 2px;color:var(--ink)}
+.topic h2 small{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-weight:400;font-size:.82rem;color:var(--muted);margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.qb{aspect-ratio:1;border:2px solid var(--line);background:var(--surface);border-radius:8px;font-weight:700;font-size:.95rem;position:relative;padding:0}
+.qb.ok{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.qb.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.qb.cur{box-shadow:0 0 0 3px var(--maize);border-color:var(--navy)}
+.qb.new::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--ucla)}
+.side-actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.btn{border:2px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.maize{background:var(--maize);border-color:var(--maize);color:#00274C}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn:not(.ghost):not(.maize){background:var(--ucla);border-color:var(--ucla)}}
+.legend{font-size:.8rem;color:var(--muted);margin:14px 0 0;display:flex;align-items:center;gap:6px}
+.savenote{font-size:.85rem;margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.savenote.warn{border-color:var(--maize);border-left:5px solid var(--maize);color:var(--ink)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ucla)}
+
+main{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 32px}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.qnum{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:1.7rem;line-height:1;color:var(--ink)}
+.qnum em{font-style:normal;color:var(--muted);font-size:1.05rem;font-weight:600;margin-left:8px}
+.src{font-size:.85rem;color:var(--muted)}
+.stem{max-width:72ch;margin:0 0 18px}
+.fig{margin:4px 0 20px;overflow-x:auto}
+.fig svg{display:block;max-width:100%;height:auto}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opts.figs{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+.opt:hover:not(:disabled){border-color:var(--ucla)}
+.opt.picked{border-color:var(--navy);background:var(--sel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .opt.picked{border-color:var(--maize)}}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.letter{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--bg);border:1.5px solid var(--line);font-size:.9rem}
+.opt.picked .letter{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt.right .letter{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.wrong .letter{background:var(--bad);color:#fff;border-color:var(--bad)}
+.otext{flex:1;min-width:0;overflow-x:auto;padding-top:2px}
+.otext .fig{margin:0}
+.ptab{border-collapse:collapse;font-size:.92rem}
+.ptab th,.ptab td{border:1px solid var(--line);padding:3px 10px;text-align:center}
+.ptab th{text-align:left;font-weight:700}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px;align-items:center}
+.actions .r{display:flex;gap:10px}
+.fb{margin-top:20px;border-radius:12px;padding:16px 20px;border-left:6px solid}
+.fb.ok{background:var(--good-bg);border-color:var(--good)}
+.fb.no{background:var(--bad-bg);border-color:var(--bad)}
+.fb h3{margin:0 0 6px;font-size:1.05rem}
+.fb.ok h3{color:var(--good)} .fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0 0;max-width:72ch}
+.fb .why{font-style:italic}
+
+.results h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:2rem;margin:0 0 4px}
+.rt{width:100%;border-collapse:collapse;margin:16px 0 24px}
+.rt th,.rt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.rt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:var(--bg);overflow:hidden;min-width:80px;border:1px solid var(--line)}
+.bar > div{height:100%;background:var(--good)}
+.missed{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.missed button{width:100%;text-align:left;background:var(--bad-bg);border:1px solid var(--bad);border-radius:10px;padding:10px 14px}
+.muted{color:var(--muted)}
+
+svg text{fill:var(--ink);font-family:"Atkinson Hyperlegible",sans-serif}
+svg .axis{stroke:var(--ink);stroke-width:1.2}
+svg .curve{fill:none;stroke:var(--ink);stroke-width:1.8}
+svg circle{fill:var(--dot);fill-opacity:.85;stroke:var(--surface);stroke-width:.8}
+svg rect.b{fill:var(--bar);stroke:var(--ink);stroke-width:.8}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;padding:16px;gap:18px}
+  nav.side{position:static}
+  .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 20px}
+  .grid{grid-template-columns:repeat(9,1fr)}
+  .card{padding:20px 18px}
+}
+@media (max-width:480px){ .grid{grid-template-columns:repeat(6,1fr)} body{font-size:16px} .stem + .fig svg{min-width:500px} }
+@media (prefers-reduced-motion:no-preference){ .fb{animation:pop .18s ease-out} @keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}} }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-row">
+    <div>
+      <h1 id="appTitle"></h1>
+      <p class="sub" id="appSub"></p>
+    </div>
+    <div class="score" aria-live="polite"><b id="scoreBig">0/0</b><span id="scoreSmall"></span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="side" aria-label="Questions by topic">
+    <div class="topics" id="topics"></div>
+    <div class="side-actions">
+      <button class="btn maize" id="resultsBtn">See results</button>
+      <button class="btn ghost" id="resetBtn">Start over</button>
+    </div>
+    <p class="legend"><i></i><span id="legendText"></span></p>
+    <p class="savenote" id="saveNote" role="note"></p>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG and QUESTIONS are the only parts that change from review to review.
+   build_review.py replaces everything between the START/END markers.
+   See AP_Stats_Project_Style_Guide.md, section 6, for the schema.
+   ===================================================================== */
+const CONFIG = /*CONFIG_START*/{
+  "title": "Hypothesis Tests for Means",
+  "subtitle": "Chapter 11 multiple-choice practice, AP Statistics",
+  "storageKey": "apstats-ch11-review-v1-7786dbfb",
+  "legend": "Blue dot: practice question written from a homework problem",
+  "topics": [
+    {
+      "id": 1,
+      "name": "1. Hypotheses, p-values, and errors",
+      "short": "Hypotheses and p-values"
+    },
+    {
+      "id": 2,
+      "name": "2. Tests for one mean",
+      "short": "One mean"
+    },
+    {
+      "id": 3,
+      "name": "3. Tests for a difference in means",
+      "short": "Two means"
+    },
+    {
+      "id": 4,
+      "name": "4. Paired data and mean differences",
+      "short": "Paired data"
+    }
+  ]
+}/*CONFIG_END*/;
+
+const QUESTIONS = /*QUESTIONS_START*/[{"topic": 1, "src": "Day 1 HW, #2(c)", "new": false, "stem": "ZipRecruiter reports that the average annual salary for adults in Michigan is $49,560. Penelope wonders if the average annual salary is less for residents of her hometown Pentwater, a small town in Michigan. Penelope selects a random sample of 30 adults in Pentwater and calculates a mean annual salary of $42,813. Which question could Penelope answer by performing a hypothesis test?", "fig": null, "opts": [{"t": "Is there convincing statistical evidence that the average annual salary in Michigan is $49,560?", "why": "Her sample is from Pentwater, so she can’t draw a conclusion about all of Michigan. Also, a test looks for evidence for the alternative hypothesis, never evidence that a parameter equals a value."}, {"t": "Is there convincing statistical evidence that the average annual salary in Michigan is less than $49,560?", "why": "Her sample is only from Pentwater. It can’t tell her about all adults in Michigan."}, {"t": "Is there convincing statistical evidence that the average annual salary in Pentwater is less than $49,560?", "why": ""}, {"t": "Is there convincing statistical evidence that the average annual salary in Pentwater is $42,813?", "why": "$42,813 is the sample mean, so she already knows it. The hypotheses compare the true mean for Pentwater to the reported value, $49,560."}], "ans": 2, "exp": "The question should match the alternative hypothesis. Her sample is from Pentwater, so the parameter is \\(\\mu\\) = the true mean annual salary of all adults in Pentwater. She tests \\(H_0: \\mu = 49{,}560\\) versus \\(H_a: \\mu < 49{,}560\\)."}, {"topic": 1, "src": "Day 1 HW, #5", "new": false, "stem": "The National Institute of Child Health and Human Development recommends that pregnant women consume no more than 200 milligrams of caffeine per day to avoid the risk of smaller birth sizes. At a certain hospital, doctors investigated whether high caffeine intake among pregnant patients might explain smaller than typical birth sizes. A random sample of 22 pregnant patients at this hospital was asked to estimate the number of milligrams of caffeine they consumed each day. The mean response for the sample was 250 milligrams. Which of the following is an appropriate alternate hypothesis for a hypothesis test doctors could perform to test their claim?", "fig": null, "opts": [{"t": "\\(H_a: \\mu > 200\\)", "why": ""}, {"t": "\\(H_a: \\mu < 200\\)", "why": "This is the wrong direction. The doctors suspect that caffeine intake is high, which means more than the recommended limit."}, {"t": "\\(H_a: \\mu \\neq 200\\)", "why": "This is for a test of “different from 200.” The doctors only suspect high caffeine intake, so the test is one-sided."}, {"t": "\\(H_a: \\mu > 250\\)", "why": "250 is the sample mean. The hypotheses use the claimed value, 200, not a value from the sample."}], "ans": 0, "exp": "The doctors suspect that the true mean caffeine intake, \\(\\mu\\), is above the recommended limit of 200 mg. That gives \\(H_0: \\mu = 200\\) and \\(H_a: \\mu > 200\\). The sample mean of 250 is evidence for \\(H_a\\), but it never goes in the hypotheses."}, {"topic": 1, "src": "Day 1 HW, #6", "new": false, "stem": "A hypothesis test is performed of \\(H_0: \\mu = 29\\) versus \\(H_a: \\mu < 29\\). Which of the following describes a Type II error for this test?", "fig": null, "opts": [{"t": "Failing to reject \\(H_0\\) when the population mean is less than 29.", "why": ""}, {"t": "Rejecting \\(H_0\\) when the population mean is 29.", "why": "This is a Type I error: rejecting \\(H_0\\) when \\(H_0\\) is true."}, {"t": "Failing to reject \\(H_0\\) when the population mean is 29.", "why": "This is a correct decision. \\(H_0\\) is true, and it wasn’t rejected."}, {"t": "Rejecting \\(H_0\\) when the population mean is less than 29.", "why": "This is a correct decision. \\(H_a\\) is true, and the test found convincing evidence for it."}], "ans": 0, "exp": "A Type II error is failing to reject \\(H_0\\) when \\(H_a\\) is true. Here, \\(H_a\\) is true when the population mean is less than 29."}, {"topic": 1, "src": "New, based on Day 1 HW #3", "new": true, "stem": "The Mayo Clinic reports that Americans take an average of 3,500 steps daily. To investigate whether adults who wear fitness trackers take more steps, on average, researchers gathered data from a large random sample of adults with fitness trackers. The mean number of daily steps for the sample was 4,735, and the <em>p<\/em>-value for the hypothesis test was 0.003. Which of the following is the correct interpretation of the <em>p<\/em>-value?", "fig": null, "opts": [{"t": "There is a 0.003 probability that the true mean for adults with fitness trackers is 3,500 steps.", "why": "This is the probability that \\(H_0\\) is true. A <em>p<\/em>-value is calculated by assuming \\(H_0\\) is true, so it can’t tell you how likely \\(H_0\\) is."}, {"t": "There is a 0.003 probability of getting a sample mean of 4,735 steps or more, purely by chance.", "why": "This leaves out the condition. A <em>p<\/em>-value is only a probability under the assumption that \\(H_0\\) is true, so your interpretation has to say so."}, {"t": "If the true mean for adults with fitness trackers is 3,500 steps, there is a 0.003 probability of getting a sample mean of 4,735 steps or more, purely by chance.", "why": ""}, {"t": "If the true mean for adults with fitness trackers is greater than 3,500 steps, there is a 0.003 probability of getting a sample mean of 4,735 steps or more, purely by chance.", "why": "This assumes \\(H_a\\) is true. The <em>p<\/em>-value is calculated by assuming \\(H_0\\) is true."}], "ans": 2, "exp": "Every <em>p<\/em>-value interpretation has two parts: assume \\(H_0\\) is true (the true mean is 3,500), then give the probability of a sample result at least as extreme as the one observed (4,735 or more). Because \\(H_a\\) is \\(\\mu > 3{,}500\\), “at least as extreme” means “or more.”"}, {"topic": 1, "src": "New, based on Day 1 HW #4", "new": true, "stem": "A student performs a hypothesis test of \\(H_0: \\mu = 75\\) versus \\(H_a: \\mu \\neq 75\\). The sample mean is \\(\\bar{x} = 81\\), and the <em>p<\/em>-value is 0.07. Which of the following is an appropriate conclusion at the \\(\\alpha = 0.05\\) significance level?", "fig": null, "opts": [{"t": "Because \\(0.07 > 0.05\\), accept \\(H_0\\). There is convincing evidence that the true mean is 75.", "why": "Never accept \\(H_0\\). A large <em>p<\/em>-value means there isn’t enough evidence for \\(H_a\\). It doesn’t show that \\(H_0\\) is true."}, {"t": "Because \\(0.07 > 0.05\\), reject \\(H_0\\). There is convincing evidence that the true mean is not 75.", "why": "This is backward. Reject \\(H_0\\) only when the <em>p<\/em>-value is less than \\(\\alpha\\)."}, {"t": "Because \\(81 \\neq 75\\), reject \\(H_0\\). There is convincing evidence that the true mean is not 75.", "why": "The sample mean gives only some evidence for \\(H_a\\). It could differ from 75 just by chance, so compare the <em>p<\/em>-value to \\(\\alpha\\)."}, {"t": "Because \\(0.07 > 0.05\\), fail to reject \\(H_0\\). There is not convincing evidence that the true mean is not 75.", "why": ""}], "ans": 3, "exp": "The <em>p<\/em>-value, 0.07, is greater than \\(\\alpha = 0.05\\), so we fail to reject \\(H_0\\). There is not convincing evidence that the true mean is different from 75. That isn’t the same as showing the true mean is 75: other values are plausible too."}, {"topic": 1, "src": "Quiz 1, #1", "new": false, "stem": "A consumer advocacy group believes that the average amount of sugar in a popular brand of cereal exceeds the advertised content of 10 grams per serving. Which of the following correctly states one of the hypotheses for the appropriate hypothesis test in this setting?", "fig": null, "opts": [{"t": "The null hypothesis is that the average amount of sugar in this brand of cereal is greater than 10 grams.", "why": "“Greater than 10 grams” is what the group is trying to show. That’s the alternative hypothesis, not the null."}, {"t": "The null hypothesis is that the average amount of sugar in this brand of cereal is equal to 10 grams.", "why": ""}, {"t": "The alternate hypothesis is that the average amount of sugar in this brand of cereal is less than 10 grams.", "why": "This is the wrong direction. The group believes the average exceeds 10 grams."}, {"t": "The alternate hypothesis is that the average amount of sugar in this brand of cereal is equal to 10 grams.", "why": "“Equal to” always goes in the null hypothesis. The alternative hypothesis uses >, <, or ≠."}], "ans": 1, "exp": "The null hypothesis is the claim of “no difference” from the advertised value: \\(H_0: \\mu = 10\\). The alternative hypothesis is what the group believes: \\(H_a: \\mu > 10\\), where \\(\\mu\\) = the true mean amount of sugar per serving of this cereal."}, {"topic": 2, "src": "Day 2 HW, #5", "new": false, "stem": "One difference between a hypothesis test for a mean and a hypothesis test for a proportion is that a <em>t<\/em>-distribution is used for means, rather than a normal distribution. Why is this the case?", "fig": null, "opts": [{"t": "When performing a test for a mean, the population mean isn’t known, but when performing a test for a proportion, the population proportion is known.", "why": "Neither parameter is known. If we knew the parameter, we wouldn’t need a test."}, {"t": "When performing a test for a mean, the sampling distribution isn’t normal, but when performing a test for a proportion, the sampling distribution is normal.", "why": "The sampling distribution of \\(\\bar{x}\\) can be approximately normal too. That’s what the Normal/Large Sample condition checks."}, {"t": "When performing a test for a mean, the sample size can be less than 30, but when performing a test for a proportion, the sample size must be greater than or equal to 30.", "why": "The 30 is for means, in the Normal/Large Sample condition. For proportions, check the Large Counts condition instead."}, {"t": "When performing a test for a mean, the population standard deviation is estimated using the sample standard deviation, but when performing a test for a proportion, the population standard deviation can be calculated based on the null value.", "why": ""}], "ans": 3, "exp": "In a test for a proportion, \\(p_0\\) gives both the center and the standard deviation, \\(\\sqrt{\\frac{p_0(1-p_0)}{n}}\\). In a test for a mean, \\(\\mu_0\\) tells us nothing about \\(\\sigma\\), so we estimate it with \\(s\\). That adds variability, and the <em>t<\/em>-distribution accounts for it."}, {"topic": 2, "src": "Day 2 HW, #6", "new": false, "stem": "A hypothesis test of \\(H_0: \\mu = 10\\) versus \\(H_a: \\mu \\neq 10\\) yields a <em>p<\/em>-value of 0.084. Using the same data, what is the smallest confidence level for which the confidence interval for \\(\\mu\\) will contain the value of 10?", "fig": null, "opts": [{"t": "90% confidence", "why": "A 90% interval matches a two-sided test with \\(\\alpha = 0.10\\). Because \\(0.084 < 0.10\\), that test rejects 10, so 10 is not in the interval."}, {"t": "92% confidence", "why": ""}, {"t": "95% confidence", "why": "A 95% interval does contain 10, but it isn’t the smallest level listed that works."}, {"t": "98% confidence", "why": "A 98% interval does contain 10, but it isn’t the smallest level listed that works."}], "ans": 1, "exp": "An interval contains 10 when the two-sided test at \\(\\alpha = 1 - \\text{confidence level}\\) fails to reject \\(H_0\\), which means \\(\\alpha\\) must be less than 0.084. The cutoff is \\(1 - 0.084 = 0.916\\), or 91.6% confidence. The smallest choice above 91.6% is 92%."}, {"topic": 2, "src": "New, based on Day 2 HW #1", "new": true, "stem": "Jimmy John’s claims that its mean delivery time is 4 minutes. Irmgard records the delivery times for her next 10 Jimmy John’s orders. The distribution of these times shows no strong skewness or outliers. She wants to perform a hypothesis test to determine if the true mean delivery time for all Jimmy John’s deliveries exceeds 4 minutes. Are the conditions for inference met?", "fig": null, "opts": [{"t": "Yes, because the distribution of the 10 delivery times shows no strong skewness or outliers.", "why": "That takes care of the Normal/Large Sample condition, but it isn’t the only condition. Check how the data were collected."}, {"t": "No, because the sample size is less than 30.", "why": "A small sample is fine when a graph of the data shows no strong skewness or outliers, which is the case here."}, {"t": "No, because her next 10 orders are not a random sample of all Jimmy John’s deliveries.", "why": ""}, {"t": "No, because the sample doesn’t have at least 10 successes and at least 10 failures.", "why": "That is the Large Counts condition, which is only for proportions. Delivery time is quantitative, so this is a test for a mean."}], "ans": 2, "exp": "The random condition is not met. Irmgard used her own next 10 orders, which probably came from the same store to the same place. They may not represent all Jimmy John’s deliveries. The Normal/Large Sample condition is met because the sample data show no strong skewness or outliers."}, {"topic": 2, "src": "New, based on Day 2 HW #3", "new": true, "stem": "According to the CDC, the average shower length is 8 minutes. Faruk wonders if this is different for teens at his large high school. He selects an SRS of 45 teens at his school and finds a mean shower length of 10.1 minutes, with a standard deviation of 7.5 minutes. Which of the following gives the correct results and conclusion for Faruk’s test at the \\(\\alpha = 0.05\\) significance level?", "fig": null, "opts": [{"t": "\\(t = 1.88\\), <em>p<\/em>-value = 0.067. There is not convincing evidence that the mean is different from 8 minutes.", "why": ""}, {"t": "\\(t = 1.88\\), <em>p<\/em>-value = 0.034. There is convincing evidence that the mean is different from 8 minutes.", "why": "This <em>p<\/em>-value is the area in only one tail. Faruk is testing for “different,” so use both tails."}, {"t": "\\(t = 1.88\\), <em>p<\/em>-value = 0.067. There is convincing evidence that the mean is different from 8 minutes.", "why": "The numbers are right, but the conclusion is backward. The evidence is convincing only when the <em>p<\/em>-value is less than \\(\\alpha\\)."}, {"t": "\\(t = 12.6\\), <em>p<\/em>-value ≈ 0. There is convincing evidence that the mean is different from 8 minutes.", "why": "This divides \\(s\\) by \\(n\\). The standard error divides by \\(\\sqrt{n} = \\sqrt{45}\\)."}], "ans": 0, "exp": "Test \\(H_0: \\mu = 8\\) versus \\(H_a: \\mu \\neq 8\\). The test statistic is \\(t = \\frac{10.1 - 8}{7.5/\\sqrt{45}} = 1.88\\) with \\(df = 44\\). “Different” means a two-sided test, so the <em>p<\/em>-value is \\(2P(t > 1.88) = 0.067\\). Because \\(0.067 > 0.05\\), we fail to reject \\(H_0\\)."}, {"topic": 2, "src": "Quiz 1, #3", "new": false, "stem": "A company implemented a wellness program aimed at reducing employee absenteeism and promoting overall health in the workplace. Before the program, the mean number of sick days taken per employee per year was 5 days. After implementing the program for a year, the company collected sick leave data from a random sample of 150 employees. The sample mean number of sick days was found to be 4.3 days with a standard deviation of 6.1 days. Is there convincing statistical evidence, at a significance level of \\(\\alpha = 0.05\\), that the average number of sick days decreased after the implementation of the program?", "fig": null, "opts": [{"t": "No; the <em>p<\/em>-value of the appropriate hypothesis test is less than 0.05.", "why": "The conclusion is right, but the reason isn’t. A <em>p<\/em>-value less than 0.05 would be convincing evidence. Here the <em>p<\/em>-value is 0.081."}, {"t": "No; the <em>p<\/em>-value of the appropriate hypothesis test is greater than 0.05.", "why": ""}, {"t": "Yes; the <em>p<\/em>-value of the appropriate hypothesis test is less than 0.05.", "why": "Check the calculation. The <em>p<\/em>-value is 0.081. If you got a very small <em>p<\/em>-value, you may have divided by \\(n\\) instead of \\(\\sqrt{n}\\)."}, {"t": "Yes; the <em>p<\/em>-value of the appropriate hypothesis test is greater than 0.05.", "why": "The <em>p<\/em>-value is greater than 0.05, but that means the evidence is not convincing."}], "ans": 1, "exp": "Test \\(H_0: \\mu = 5\\) versus \\(H_a: \\mu < 5\\). The test statistic is \\(t = \\frac{4.3 - 5}{6.1/\\sqrt{150}} = -1.41\\) with \\(df = 149\\), and the <em>p<\/em>-value is 0.081. Because \\(0.081 > 0.05\\), we fail to reject \\(H_0\\). There is not convincing evidence that the mean number of sick days decreased."}, {"topic": 2, "src": "Quiz 1, #4", "new": false, "stem": "A statistician performed a one-sample <em>t<\/em>-test with hypotheses given by \\(H_0: \\mu = 85\\) versus \\(H_a: \\mu \\neq 85\\). The sample mean was 88 and the associated <em>p<\/em>-value was 0.0371. Suppose the statistician had used an alternative hypothesis of \\(H_a: \\mu > 85\\) instead. What would the <em>p<\/em>-value have been in this situation?", "fig": null, "opts": [{"t": "\\(2(0.0371)\\)", "why": "This goes the wrong way. Double a one-sided <em>p<\/em>-value to get a two-sided one. Here you are going from two-sided to one-sided."}, {"t": "\\(\\dfrac{0.0371}{2}\\)", "why": ""}, {"t": "\\(1 - 0.0371\\)", "why": "This is the area between the two tails. The one-sided <em>p<\/em>-value is the area in just one tail."}, {"t": "\\(1 - 2(0.0371)\\)", "why": "This doubles the <em>p<\/em>-value and then takes the complement. The one-sided <em>p<\/em>-value is just half of the two-sided <em>p<\/em>-value."}], "ans": 1, "exp": "The two-sided <em>p<\/em>-value, 0.0371, is the total area in both tails. The sample mean, 88, is greater than 85, so it is in the direction of \\(H_a: \\mu > 85\\). The one-sided <em>p<\/em>-value is the area in the right tail only, which is half of 0.0371, or about 0.0186."}, {"topic": 3, "src": "Day 3 HW, #5", "new": false, "stem": "In a study of K-12 math classrooms, 41 student groups were randomly assigned to work either at a vertical whiteboard or on paper at their desk. Researchers recorded each group’s time (in seconds) to begin a task. Which hypotheses should be used to test whether the true mean start time is less for groups using vertical whiteboards compared to groups using paper at their desks? Assume all conditions for inference are met.", "fig": null, "opts": [{"t": "\\(H_0: \\mu_{\\text{whiteboard}} < \\mu_{\\text{paper}},\\) \\(H_a: \\mu_{\\text{whiteboard}} = \\mu_{\\text{paper}}\\)", "why": "The hypotheses are switched. “Equal to” always goes in the null hypothesis."}, {"t": "\\(H_0: \\mu_{\\text{whiteboard}} = \\mu_{\\text{paper}},\\) \\(H_a: \\mu_{\\text{whiteboard}} \\neq \\mu_{\\text{paper}}\\)", "why": "This tests for any difference. The question asks whether the whiteboard mean is less, so the test is one-sided."}, {"t": "\\(H_0: \\mu_{\\text{whiteboard}} = \\mu_{\\text{paper}},\\) \\(H_a: \\mu_{\\text{whiteboard}} > \\mu_{\\text{paper}}\\)", "why": "This is the wrong direction. It says the whiteboard groups take longer to start."}, {"t": "\\(H_0: \\mu_{\\text{whiteboard}} = \\mu_{\\text{paper}},\\) \\(H_a: \\mu_{\\text{whiteboard}} < \\mu_{\\text{paper}}\\)", "why": ""}], "ans": 3, "exp": "The null hypothesis is “no difference” in the true mean start times: \\(\\mu_{\\text{whiteboard}} = \\mu_{\\text{paper}}\\). The researchers want to know if the mean is less for whiteboards, so \\(H_a: \\mu_{\\text{whiteboard}} < \\mu_{\\text{paper}}\\)."}, {"topic": 3, "src": "Day 3 HW, #6", "new": false, "stem": "To investigate whether holding a Superman pose for 30 seconds affects test scores, Pamela has Ms. Smith’s Algebra 1 class hold the pose before a unit test while Mr. Gonzalez’s Algebra 1 class takes the same test without holding the pose. There are 32 students in each class. She calculates the mean test score for each class and wants to perform a two-sample <em>t<\/em>-test for a difference in means. Which statement best explains whether this inference procedure is appropriate?", "fig": null, "opts": [{"t": "The inference procedure is not appropriate because we cannot assume a sampling distribution that is approximately normal.", "why": "Each class has 32 students, and 32 is at least 30, so the Normal/Large Sample condition is met. The problem is how the groups were formed."}, {"t": "The inference procedure is not appropriate because the treatment of holding the Superman pose was not randomly assigned.", "why": ""}, {"t": "The inference procedure is not appropriate because Pamela should be using a two-sample <em>z<\/em>-test, rather than a two-sample <em>t<\/em>-test.", "why": "A <em>z<\/em>-test for means needs the population standard deviations, which are unknown. A <em>t<\/em>-test would be the right type of test if the random condition were met."}, {"t": "The inference procedure is appropriate because the sample size is larger than 30.", "why": "Large samples take care of only the Normal/Large Sample condition. The random condition has to be met too."}], "ans": 1, "exp": "The random condition is not met. Whole classes were used, so students weren’t randomly assigned to hold the pose or not. The classes also have different teachers, so a difference in scores could come from the teacher instead of the pose."}, {"topic": 3, "src": "New, based on Day 3 HW #3", "new": true, "stem": "In a study of typing speeds, researchers gave a one-minute typing test to a random sample of 41 full-time workers in the legal sector and a separate random sample of 76 full-time workers in the education sector. The shapes of the population distributions of typing speed are unknown. You want to perform a two-sample <em>t<\/em>-test for the difference in mean typing speed. Is the Normal/Large Sample condition met?", "fig": null, "opts": [{"t": "Yes, because both of the sample sizes are at least 30.", "why": ""}, {"t": "Yes, because the combined sample size, 117, is at least 30.", "why": "Don’t combine the samples. Each sample has to meet the condition on its own."}, {"t": "No, because the population distributions aren’t known to be approximately normal.", "why": "The populations don’t have to be normal when the samples are large. The central limit theorem covers that."}, {"t": "No, because there are no graphs of the sample data to check for skewness and outliers.", "why": "You need graphs of the sample data only when a sample size is less than 30."}], "ans": 0, "exp": "Check each sample separately: \\(41 \\ge 30\\) and \\(76 \\ge 30\\). By the central limit theorem, the sampling distribution of \\(\\bar{x}_1 - \\bar{x}_2\\) is approximately normal, even though the shapes of the populations are unknown."}, {"topic": 3, "src": "New, based on Day 3 HW #4", "new": true, "stem": "A pharmaceutical company randomly assigned volunteers with high cholesterol to one of two treatments. Treatment A was a traditional medication, and Treatment B was a new drug. After six months, their cholesterol levels were measured.<\/p><div style=\"overflow-x:auto;margin:0 0 18px\"><table class=\"ptab\"><tr><th><\/th><th>Treatment A<\/th><th>Treatment B<\/th><\/tr><tr><th>n<\/th><td>30<\/td><td>35<\/td><\/tr><tr><th>Mean (mg/dL)<\/th><td>210<\/td><td>205<\/td><\/tr><tr><th>Standard deviation (mg/dL)<\/th><td>15<\/td><td>18<\/td><\/tr><\/table><\/div><p class=\"stem\">The company tests \\(H_0: \\mu_A - \\mu_B = 0\\) versus \\(H_a: \\mu_A - \\mu_B > 0\\). Which of the following is the correct test statistic?", "fig": null, "opts": [{"t": "\\(t = \\dfrac{(210 - 205) - 0}{\\sqrt{\\dfrac{15}{30} + \\dfrac{18}{35}}}\\)", "why": "The standard deviations need to be squared. The standard error adds the variances divided by the sample sizes."}, {"t": "\\(t = \\dfrac{(210 - 205) - 0}{\\dfrac{15}{\\sqrt{30}} + \\dfrac{18}{\\sqrt{35}}}\\)", "why": "This adds the two standard errors. Standard deviations don’t add. Add the variances, then take the square root."}, {"t": "\\(t = \\dfrac{(210 - 205) - 0}{\\sqrt{\\dfrac{15^2}{30} + \\dfrac{18^2}{35}}}\\)", "why": ""}, {"t": "\\(t = \\dfrac{(205 - 210) - 0}{\\sqrt{\\dfrac{15^2}{30} + \\dfrac{18^2}{35}}}\\)", "why": "The standard error is right, but this is B − A. The hypotheses use A − B, so subtract in that order."}], "ans": 2, "exp": "The test statistic is \\(t = \\frac{(\\bar{x}_A - \\bar{x}_B) - 0}{\\sqrt{\\frac{s_A^2}{n_A} + \\frac{s_B^2}{n_B}}}\\). Here that is \\(\\frac{5}{4.09} = 1.22\\). It’s positive, so there is some evidence for \\(H_a\\): the mean cholesterol level was lower with the new drug."}, {"topic": 3, "src": "Day 4 HW, #5", "new": false, "stem": "A researcher is interested in comparing the average math test scores of students from two different schools, School X and School Y. The researcher selects random samples of students from each school and administers a standardized math test. The summary statistics for the test scores of the two samples are given below.<\/p><div style=\"overflow-x:auto;margin:0 0 18px\"><table class=\"ptab\"><tr><th><\/th><th>School X<\/th><th>School Y<\/th><\/tr><tr><th>Mean<\/th><td>80<\/td><td>75<\/td><\/tr><tr><th>Standard deviation<\/th><td>7<\/td><td>8<\/td><\/tr><tr><th>Number of students<\/th><td>35<\/td><td>40<\/td><\/tr><\/table><\/div><p class=\"stem\">Assume that all conditions for inference are met. Is there convincing statistical evidence that students in School X perform better, on average, on the standardized math test than students in School Y?", "fig": null, "opts": [{"t": "Yes, at \\(\\alpha = 0.001\\) there is convincing evidence.", "why": "The <em>p<\/em>-value is 0.0026, which is greater than 0.001. The evidence is strong, but not strong enough for this significance level."}, {"t": "Yes, at \\(\\alpha = 0.01\\) there is convincing evidence, but not at \\(\\alpha = 0.001\\).", "why": ""}, {"t": "Yes, at \\(\\alpha = 0.05\\) there is convincing evidence, but not at \\(\\alpha = 0.01\\).", "why": "The <em>p<\/em>-value is 0.0026, which is less than 0.01 too. The evidence is convincing at both levels."}, {"t": "No, there is not convincing evidence at \\(\\alpha = 0.05\\).", "why": "The <em>p<\/em>-value is 0.0026, which is less than 0.05. Check your standard error: it’s \\(\\sqrt{\\frac{7^2}{35} + \\frac{8^2}{40}} = 1.73\\)."}], "ans": 1, "exp": "Test \\(H_0: \\mu_X = \\mu_Y\\) versus \\(H_a: \\mu_X > \\mu_Y\\). The test statistic is \\(t = \\frac{80 - 75}{\\sqrt{\\frac{7^2}{35} + \\frac{8^2}{40}}} = 2.89\\). Technology gives \\(df = 73.0\\) and a <em>p<\/em>-value of 0.0026. That is less than 0.01 but greater than 0.001."}, {"topic": 3, "src": "New, based on Day 4 HW #1", "new": true, "stem": "A hypothesis test is performed for a difference of means, \\(\\mu_1 - \\mu_2\\). The standardized test statistic is \\(t = -1.8\\) with 71 degrees of freedom. For which of the following alternative hypotheses is there convincing statistical evidence at the \\(\\alpha = 0.05\\) significance level?", "fig": null, "opts": [{"t": "Both \\(H_a: \\mu_1 \\neq \\mu_2\\) and \\(H_a: \\mu_1 < \\mu_2\\)", "why": "The two-sided <em>p<\/em>-value is twice as large as the one-sided <em>p<\/em>-value. It’s 0.076, so there isn’t convincing evidence for \\(\\mu_1 \\neq \\mu_2\\)."}, {"t": "\\(H_a: \\mu_1 \\neq \\mu_2\\) only", "why": "This is backward. The two-sided test always has the larger <em>p<\/em>-value here, so it’s the harder one to reject."}, {"t": "\\(H_a: \\mu_1 < \\mu_2\\) only", "why": ""}, {"t": "Neither \\(H_a: \\mu_1 \\neq \\mu_2\\) nor \\(H_a: \\mu_1 < \\mu_2\\)", "why": "This is right for \\(\\mu_1 \\neq \\mu_2\\). But the <em>p<\/em>-value for \\(\\mu_1 < \\mu_2\\) uses only the left tail, and 0.038 is less than 0.05."}], "ans": 2, "exp": "For \\(H_a: \\mu_1 < \\mu_2\\), the <em>p<\/em>-value is \\(P(t < -1.8) = 0.038\\), which is less than 0.05. For \\(H_a: \\mu_1 \\neq \\mu_2\\), the <em>p<\/em>-value is \\(2(0.038) = 0.076\\), which is greater than 0.05. The same data can give convincing evidence for a one-sided alternative but not for a two-sided one. That’s why you choose \\(H_a\\) before you look at the data."}, {"topic": 3, "src": "New, based on Day 4 HW #3", "new": true, "stem": "In a Pew Research study, a random sample of Americans aged 65+ and a separate random sample of Americans aged 30–49 were asked how much of a tip they would leave for a moderate dining experience at a restaurant. Researchers tested whether Americans aged 65+ tip less than Americans aged 30–49, on average. The <em>p<\/em>-value was approximately 0, so they rejected \\(H_0\\) at the \\(\\alpha = 0.05\\) significance level. Which error could they have made?", "fig": null, "opts": [{"t": "Type I error: finding no convincing evidence that Americans aged 65+ tip less, on average, when they actually do tip less", "why": "The name matches a decision to reject, but the description is a Type II error. They did find convincing evidence."}, {"t": "Type II error: finding no convincing evidence that Americans aged 65+ tip less, on average, when they actually do tip less", "why": "This describes a Type II error correctly, but that error is possible only when you fail to reject \\(H_0\\). They rejected it."}, {"t": "Type II error: finding convincing evidence that Americans aged 65+ tip less, on average, when they actually don’t tip less", "why": "The description is right, but it has the wrong name. Convincing evidence for something that isn’t true is a Type I error."}, {"t": "Type I error: finding convincing evidence that Americans aged 65+ tip less, on average, when they actually don’t tip less", "why": ""}], "ans": 3, "exp": "They rejected \\(H_0\\), so the only mistake they could have made is rejecting an \\(H_0\\) that is true. That’s a Type I error. In context, they found convincing evidence that Americans aged 65+ tip less, on average, but really the two population means are the same."}, {"topic": 3, "src": "Quiz 1, #2", "new": false, "stem": "Which brand of popcorn – Orville Redenbacher’s or Pop Secret – will have a greater number of unpopped kernels, on average? To investigate, Gwen obtained a random sample of 12 packages of microwave popcorn of each brand. All the packages were the same size. She microwaved each package for 2.25 minutes and then counted the number of unpopped kernels. Summary statistics for both brands of popcorn are provided in the table.<\/p><div style=\"overflow-x:auto;margin:0 0 18px\"><table class=\"ptab\"><tr><th><\/th><th>Orville Redenbacher’s<\/th><th>Pop Secret<\/th><\/tr><tr><th>Mean<\/th><td>12<\/td><td>9.75<\/td><\/tr><tr><th>SD<\/th><td>3.977<\/td><td>2.927<\/td><\/tr><tr><th>n<\/th><td>12<\/td><td>12<\/td><\/tr><\/table><\/div><p class=\"stem\">The conditions for inference were met, and Gwen performed a two-sided two-sample <em>t<\/em>-test for a difference of means (Orville – Pop Secret) to obtain a test statistic of \\(t = 1.578\\) and a <em>p<\/em>-value of 0.13.<br><br>Using a significance level of 0.10, which of the following is the most appropriate conclusion for this inference procedure?", "fig": null, "opts": [{"t": "There is no difference in the mean number of unpopped kernels between the two brands.", "why": "This accepts \\(H_0\\). A large <em>p<\/em>-value means the evidence for a difference isn’t convincing. It doesn’t prove there is no difference."}, {"t": "There is convincing statistical evidence that there is a difference in the mean number of unpopped kernels between the two brands.", "why": "This is backward. The <em>p<\/em>-value, 0.13, is greater than 0.10, so the evidence is not convincing."}, {"t": "There is convincing statistical evidence that the number of unpopped kernels in Orville Redenbacher’s is less than in Pop Secret.", "why": "The <em>p<\/em>-value is greater than 0.10, so there isn’t convincing evidence of any difference. Also, Orville Redenbacher’s had the higher sample mean."}, {"t": "There is not convincing statistical evidence that there is a difference in the mean number of unpopped kernels between the two brands.", "why": ""}], "ans": 3, "exp": "Because \\(0.13 > 0.10\\), we fail to reject \\(H_0: \\mu_O = \\mu_P\\). There is not convincing evidence of a difference in the mean number of unpopped kernels. State the conclusion in terms of evidence for \\(H_a\\), never as proof of \\(H_0\\)."}, {"topic": 3, "src": "Quiz 1, #5", "new": false, "stem": "A two-sample <em>t<\/em>-test was performed with hypotheses \\(H_0: \\mu_A - \\mu_B = 0\\) versus \\(H_a: \\mu_A - \\mu_B \\neq 0\\). The <em>p<\/em>-value of the test was 0.06. Which of the following statements is guaranteed to be true?", "fig": null, "opts": [{"t": "A 90 percent confidence interval for the difference of means will not contain the value 0.", "why": ""}, {"t": "A 90 percent confidence interval for the difference of means will contain the value 0.", "why": "This is backward. A 90% interval matches \\(\\alpha = 0.10\\). Because \\(0.06 < 0.10\\), the test rejects 0, so 0 is not in the interval."}, {"t": "A 95 percent confidence interval for the difference of means will not contain the value 0.", "why": "A 95% interval matches \\(\\alpha = 0.05\\). Because \\(0.06 > 0.05\\), the test doesn’t reject 0, so 0 is in the interval."}, {"t": "A 99 percent confidence interval for the difference of means will not contain the value 0.", "why": "A 99% interval matches \\(\\alpha = 0.01\\). Because \\(0.06 > 0.01\\), the test doesn’t reject 0, so 0 is in the interval."}], "ans": 0, "exp": "A two-sided test at level \\(\\alpha\\) rejects \\(H_0\\) exactly when 0 is outside the matching confidence interval. The <em>p<\/em>-value, 0.06, is less than 0.10 but greater than 0.05 and 0.01. So 0 is outside the 90% interval but inside the 95% and 99% intervals."}, {"topic": 3, "src": "Quiz 2, #2", "new": false, "stem": "A movie producer wonders which type of movie genre – action or comedy – makes more revenue. The producer will select independent random samples of 40 movies from each type of movie genre and record the amount of revenue (in dollars) for each movie. Assuming all conditions for inference are met, which of the following is the appropriate hypothesis test for this study?", "fig": null, "opts": [{"t": "A two-sample <em>t<\/em>-test for a difference between sample means", "why": "The type of test is right, but a test is about the population means. The producer will already know the sample means."}, {"t": "A two-sample <em>z<\/em>-test for a difference between population proportions", "why": "Revenue in dollars is quantitative, so the parameters are means. Proportions are for categorical data."}, {"t": "A two-sample <em>t<\/em>-test for a difference between population means", "why": ""}, {"t": "A paired <em>t<\/em>-test for a population mean difference", "why": "The two samples are independent. Nothing connects a particular action movie to a particular comedy, so the data aren’t paired."}], "ans": 2, "exp": "Revenue is quantitative, so the parameters are means. The producer has two independent random samples, so use a two-sample <em>t<\/em>-test. A test always makes a claim about the populations, here the mean revenue of all action movies and the mean revenue of all comedies."}, {"topic": 4, "src": "Day 5 HW, #5", "new": false, "stem": "The mayor of a town is interested in comparing the popularity of library services for two libraries in his town. Library A is located in a bustling urban area, while Library B serves a suburban community. Each library randomly selects eight calendar weeks from the previous year and records the number of books borrowed that week. The results are given below.<\/p><div style=\"overflow-x:auto;margin:0 0 18px\"><table class=\"ptab\"><tr><th>Library A<\/th><td>150<\/td><td>160<\/td><td>145<\/td><td>155<\/td><td>158<\/td><td>162<\/td><td>148<\/td><td>159<\/td><\/tr><tr><th>Library B<\/th><td>140<\/td><td>132<\/td><td>138<\/td><td>135<\/td><td>142<\/td><td>130<\/td><td>136<\/td><td>133<\/td><\/tr><\/table><\/div><p class=\"stem\">Assuming that the conditions for inference are met, which of the following hypothesis tests should be performed to determine if there is a true difference in the average number of books borrowed at Library A and Library B?", "fig": null, "opts": [{"t": "A one-sided, paired <em>t<\/em>-test", "why": "There are two mistakes here. The data aren’t paired, and “a true difference” calls for a two-sided test."}, {"t": "A two-sided, paired <em>t<\/em>-test", "why": "Two-sided is right, but the data aren’t paired. Each library chose its own eight weeks, so the first week for Library A has no connection to the first week for Library B."}, {"t": "A one-sided, two-sample <em>t<\/em>-test", "why": "Two-sample is right, but the mayor is looking for any difference, not a specific direction. That calls for a two-sided test."}, {"t": "A two-sided, two-sample <em>t<\/em>-test", "why": ""}], "ans": 3, "exp": "Each library randomly selected its own eight weeks, so these are two independent samples. Equal sample sizes don’t make data paired. If both libraries had used the same eight weeks, the data would be paired by week. “A true difference” means the test is two-sided."}, {"topic": 4, "src": "Day 5 HW, #6", "new": false, "stem": "A fitness trainer wants to assess whether a new workout program improves the endurance of participants. To evaluate the program, the trainer measures the endurance levels for a random sample of 10 participants before and after completing the 8-week workout program. Endurance is measured as the time (in minutes) the participants can run continuously on a treadmill at a set speed. The summary statistics are given below.<\/p><div style=\"overflow-x:auto;margin:0 0 18px\"><table class=\"ptab\"><tr><th><\/th><th>Before program<\/th><th>After program<\/th><th>Difference (After − Before)<\/th><\/tr><tr><th>Mean (minutes)<\/th><td>27.91<\/td><td>32.71<\/td><td>4.80<\/td><\/tr><tr><th>Standard deviation (minutes)<\/th><td>3.81<\/td><td>4.11<\/td><td>1.85<\/td><\/tr><\/table><\/div><p class=\"stem\">What is the test statistic, \\(t\\), associated with the appropriate hypothesis test?", "fig": null, "opts": [{"t": "\\(t = -8.205\\)", "why": "The size is right, but the sign is wrong. The difference is After − Before, and its mean is positive."}, {"t": "\\(t = -2.708\\)", "why": "There are two mistakes here. This treats the data as two independent samples, and it subtracts in the wrong order."}, {"t": "\\(t = 2.708\\)", "why": "This is the two-sample test statistic. The same 10 people were measured twice, so the data are paired. Use the standard deviation of the differences, 1.85."}, {"t": "\\(t = 8.205\\)", "why": ""}], "ans": 3, "exp": "Each participant was measured before and after, so the data are paired. Use only the Difference column: \\(t = \\frac{\\bar{x}_{diff} - 0}{s_{diff}/\\sqrt{n}} = \\frac{4.80}{1.85/\\sqrt{10}} = 8.205\\)."}, {"topic": 4, "src": "New, based on Day 5 HW #1", "new": true, "stem": "A nutrition scientist wants to determine whether limiting daily eating to a 10-hour window affects blood sugar levels, as compared to eating without restrictions. She uses a matched pairs design: each volunteer follows both eating plans, in a random order. What is the main benefit of this design and a paired <em>t<\/em>-test, compared to assigning volunteers to two separate groups and using a two-sample <em>t<\/em>-test?", "fig": null, "opts": [{"t": "It accounts for differences in blood sugar from person to person, which makes it easier to find convincing evidence if there is an effect.", "why": ""}, {"t": "It doubles the sample size used in the test, because each volunteer’s two measurements count as two independent observations.", "why": "Two measurements from the same person aren’t independent. The data are the differences, so \\(n\\) is the number of volunteers."}, {"t": "It allows the results to be generalized to all adults, because each volunteer follows both eating plans.", "why": "Generalizing to a population depends on random selection. These people are volunteers in either design."}, {"t": "It removes the need to check the Normal/Large Sample condition, because the test uses only one set of differences.", "why": "You still check this condition, but for the distribution of the differences."}], "ans": 0, "exp": "Blood sugar varies a lot from person to person. In a two-sample test, that variability is part of the standard error and can hide an effect. When each person is compared to themselves, subtracting removes it. The differences usually vary less, so the standard error is smaller and a real effect is easier to detect."}, {"topic": 4, "src": "New, based on Day 5 HW #4", "new": true, "stem": "A researcher compares two fertilizers by dividing each of 10 fields into halves. One half of each field is randomly assigned to receive Fertilizer A, and the other half receives Fertilizer B. The mean plant height (in cm) is measured in each half of each field and then compared to the other half of that field. Summary statistics are shown in the table.<\/p><div style=\"overflow-x:auto;margin:0 0 18px\"><table class=\"ptab\"><tr><th><\/th><th>Fertilizer A<\/th><th>Fertilizer B<\/th><th>Difference (B − A)<\/th><\/tr><tr><th>Mean (cm)<\/th><td>38.99<\/td><td>39.27<\/td><td>0.28<\/td><\/tr><tr><th>Standard deviation (cm)<\/th><td>2.252<\/td><td>2.228<\/td><td>0.557<\/td><\/tr><\/table><\/div><p class=\"stem\">Assume the conditions for inference are met. At a significance level of \\(\\alpha = 0.05\\), is there convincing statistical evidence that the true mean difference in plant height (B − A) differs from 0?", "fig": null, "opts": [{"t": "No. A two-sample <em>t<\/em>-test gives \\(t = 0.28\\) and a <em>p<\/em>-value of 0.783.", "why": "The conclusion matches, but this is the wrong test. The two halves come from the same field, so the data are paired."}, {"t": "Yes. A paired <em>t<\/em>-test gives \\(t = 1.59\\) and a <em>p<\/em>-value of 0.146.", "why": "The test is right, but the conclusion is backward. The evidence is convincing only when the <em>p<\/em>-value is less than \\(\\alpha\\)."}, {"t": "No. A paired <em>t<\/em>-test gives \\(t = 1.59\\) and a <em>p<\/em>-value of 0.146.", "why": ""}, {"t": "No. A paired <em>t<\/em>-test gives \\(t = 1.59\\) and a <em>p<\/em>-value of 0.073.", "why": "This <em>p<\/em>-value is the area in only one tail. “Differs from 0” means in either direction, so use both tails."}], "ans": 2, "exp": "The two halves of each field make a pair, so use the 10 differences. Test \\(H_0: \\mu_{diff} = 0\\) versus \\(H_a: \\mu_{diff} \\neq 0\\). The test statistic is \\(t = \\frac{0.28 - 0}{0.557/\\sqrt{10}} = 1.59\\) with \\(df = 9\\), and the two-sided <em>p<\/em>-value is 0.146. Because \\(0.146 > 0.05\\), there is not convincing evidence that the true mean difference in plant height differs from 0."}, {"topic": 4, "src": "New, based on Day 5 HW #3", "new": true, "stem": "A chocolate company asked 5 chocolate enthusiasts to taste both its current recipe and a new recipe, in a random order. Each participant rated both recipes on a scale from 1 to 10.<\/p><div style=\"overflow-x:auto;margin:0 0 18px\"><table class=\"ptab\"><tr><th>Participant<\/th><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><th>5<\/th><\/tr><tr><th>Current recipe<\/th><td>7<\/td><td>6<\/td><td>8<\/td><td>5<\/td><td>9<\/td><\/tr><tr><th>New recipe<\/th><td>8<\/td><td>6<\/td><td>9<\/td><td>7<\/td><td>8<\/td><\/tr><\/table><\/div><p class=\"stem\">The difference of the mean ratings (new − current) is 7.6 − 7.0 = 0.6. The mean of the 5 participants’ differences is also 0.6. If the company performs a hypothesis test, should it use the difference of means or the mean difference?", "fig": null, "opts": [{"t": "The difference of means, because there are two sets of ratings to compare", "why": "Two sets of numbers don’t always mean two independent samples. Both sets of ratings came from the same 5 people."}, {"t": "The mean difference, because each participant rated both recipes", "why": ""}, {"t": "The difference of means, because the recipes were tasted in a random order", "why": "Randomizing the order doesn’t create two independent groups. Each person still tasted both recipes, so the ratings are paired."}, {"t": "Either one, because both values are 0.6 and the test statistic will be the same", "why": "The two values always match, but the standard errors don’t. The paired and two-sample tests give different test statistics."}], "ans": 1, "exp": "Each participant rated both recipes, so the data are paired. The company should find each participant’s difference (1, 0, 1, 2, −1) and use a paired <em>t<\/em>-test for the mean difference. The choice matters: the paired test gives \\(t = 1.18\\), but a two-sample test would give \\(t = 0.69\\), because it ignores the pairing."}, {"topic": 4, "src": "Quiz 2, #1", "new": false, "stem": "A student wants to investigate the effects of two different kinds of running shoes (shoe A and shoe B) on the performance of high school track athletes. He recruits a sample of 25 high school track athletes who will each run the 100-meter dash two times, once in each pair of shoes. Each athlete flips a coin to determine which pair to wear first. The difference in each athlete’s 100-meter dash times (shoe A – shoe B), in seconds, is calculated. The student finds the mean difference in 100-meter dash times to be 1.3 seconds and the <em>p<\/em>-value for a two-sided paired <em>t<\/em>-test is 0.005.<br><br>Assuming the conditions for inference are met, which of the following is the best interpretation of the <em>p<\/em>-value?", "fig": null, "opts": [{"t": "There is a 0.005 chance that the population mean difference is 1.3 seconds.", "why": "The population mean difference is a fixed number, so it doesn’t have a chance of being 1.3. The 1.3 seconds is the sample mean difference."}, {"t": "There is a 0.005 chance that the population mean difference is 1.3 seconds or more extreme in either direction.", "why": "“More extreme in either direction” is right, but a <em>p<\/em>-value is about the sample mean difference, assuming the null hypothesis is true. It isn’t a probability about the population mean difference."}, {"t": "If the null hypothesis is true, the probability of observing a mean difference of 1.3 seconds or −1.3 seconds is 0.005.", "why": "This leaves out “or more extreme.” The <em>p<\/em>-value is the area in both tails, not the chance of getting exactly 1.3 or −1.3."}, {"t": "If the null hypothesis is true, the probability of observing a mean difference of 1.3 seconds or greater or −1.3 seconds or less is 0.005.", "why": ""}], "ans": 3, "exp": "Start by assuming \\(H_0\\) is true: the true mean difference is 0. The <em>p<\/em>-value is the probability of a sample mean difference at least as extreme as the one observed. The test is two-sided, so “at least as extreme” includes both tails: 1.3 or greater, or −1.3 or less."}, {"topic": 4, "src": "Quiz 2, #3", "new": false, "stem": "Two cities, \\(M\\) and \\(C\\), are only 10 miles apart but seem to have very different daily high temperatures. A random sample of 30 dates from a recent year is selected. For each date, the daily high temperature is recorded in each city. Let \\(\\mu_M\\) represent the population mean daily high temperature of city \\(M\\), let \\(\\mu_C\\) represent the population mean daily high temperature of city \\(C\\), and let \\(\\mu_d\\) represent the population mean difference in daily high temperatures between the two cities \\((M - C)\\).<br><br>Which of the following gives both the appropriate hypothesis test and corresponding hypotheses for testing whether there is a true mean difference in daily high temperatures between these two cities?", "fig": null, "opts": [{"t": "A two-sample <em>t<\/em>-test with \\(H_0: \\mu_M = \\mu_C\\) and \\(H_a: \\mu_M \\neq \\mu_C\\)", "why": "Two-sided is right, but the samples aren’t independent. Both temperatures were recorded on the same 30 dates, so the data are paired."}, {"t": "A two-sample <em>t<\/em>-test with \\(H_0: \\mu_M = \\mu_C\\) and \\(H_a: \\mu_M > \\mu_C\\)", "why": "There are two mistakes here. The data are paired by date, and testing for “a difference” calls for a two-sided test."}, {"t": "A paired <em>t<\/em>-test with \\(H_0: \\mu_d = 0\\) and \\(H_a: \\mu_d > 0\\)", "why": "The paired test is right, but this looks only for city M being warmer. Testing for “a difference” calls for a two-sided test."}, {"t": "A paired <em>t<\/em>-test with \\(H_0: \\mu_d = 0\\) and \\(H_a: \\mu_d \\neq 0\\)", "why": ""}], "ans": 3, "exp": "Each date gives two temperatures, one for each city, so the data are paired by date. Use a paired <em>t<\/em>-test on the 30 differences (M − C). The question asks if there is a difference in either direction, so \\(H_a: \\mu_d \\neq 0\\)."}]/*QUESTIONS_END*/;
+
+const TOPICS = Object.fromEntries(CONFIG.topics.map(t => [t.id, t]));
+const TOPIC_IDS = CONFIG.topics.map(t => t.id);
+const L = "ABCD";
+const state = { i:0, view:"q", picked:null, answers:{} }; // answers[i] = {choice, ok}
+
+const $ = s => document.querySelector(s);
+
+/* ---------- saving progress (this browser only) ---------- */
+const STORE_KEY = CONFIG.storageKey;
+let canSave = false;
+function loadSaved(){
+  try{
+    localStorage.setItem("__test","1"); localStorage.removeItem("__test");
+    canSave = true;
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const d = JSON.parse(raw);
+      if(d && d.n === QUESTIONS.length && d.answers){
+        for(const k in d.answers){
+          const a=d.answers[k], i=+k;
+          if(QUESTIONS[i] && a && Number.isInteger(a.choice)) state.answers[i]={choice:a.choice, ok:a.choice===QUESTIONS[i].ans};
+        }
+        if(Number.isInteger(d.i) && QUESTIONS[d.i]) state.i=d.i;
+      }
+    }
+  }catch(e){ canSave=false; }
+  const note=$("#saveNote");
+  if(canSave){ note.textContent="Your answers are saved in this browser on this device. They won’t carry over to a different computer, a different browser, or a private/incognito window."; }
+  else { note.classList.add("warn"); note.textContent="Your answers aren’t saved if the page is refreshed. Keep this page open until you’re done."; }
+}
+function save(){
+  if(!canSave) return;
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({n:QUESTIONS.length, i:state.i, answers:state.answers})); }catch(e){}
+}
+function math(el){
+  if (window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false});
+}
+
+/* ---------- figures ---------- */
+function niceNum(v){return Math.round(v*1000)/1000}
+function axis(g, x0, x1, y, mn, mx, step, scale){
+  let s = `<line class="axis" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/>`;
+  for(let t=mn; t<=mx+1e-9; t+=step){
+    const x=scale(t); const lab=niceNum(t);
+    s+=`<line class="axis" x1="${x}" y1="${y}" x2="${x}" y2="${y+5}"/><text x="${x}" y="${y+19}" font-size="12" text-anchor="middle">${lab}</text>`;
+  }
+  return s;
+}
+function dotSVG(f, compact){
+  const W = compact?320:620, padL=24, padR = f.series.length>1?110:24;
+  const r = f.r || (compact?5:5.2), gap=2*r+1;
+  const scale = v => padL + (v-f.min)/(f.max-f.min)*(W-padL-padR);
+  let y=10, out="";
+  f.series.forEach((s,k)=>{
+    const counts={}; s.values.forEach(v=>{const key=v.toFixed(3);counts[key]=(counts[key]||0)+1});
+    const maxStack=Math.max(...Object.values(counts));
+    const h = maxStack*gap + 6;
+    const base = y + h;
+    for(const key in counts){ for(let j=0;j<counts[key];j++){ out+=`<circle cx="${scale(+key)}" cy="${base - r - 2 - j*gap}" r="${r}"/>`; } }
+    out += axis(null,padL-8,W-padR+8,base,f.min,f.max,f.step,scale);
+    if(s.label) out+=`<text x="${W-padR+16}" y="${base+4}" font-size="13" font-weight="700">${s.label}</text>`;
+    y = base + 26;
+  });
+  out+=`<text x="${(padL+W-padR)/2}" y="${y+12}" font-size="13" text-anchor="middle">${f.xlabel}</text>`;
+  return `<svg viewBox="0 0 ${W} ${y+20}" width="${W}" role="img" aria-label="Dotplot of ${f.xlabel}">${out}</svg>`;
+}
+function histSVG(f){
+  const W=620, padL=56, padR=24, H=150;
+  const scale = v => padL + (v-f.min)/(f.max-f.min)*(W-padL-padR);
+  const ymax = Math.max(...f.series.flatMap(s=>s.counts));
+  const top = Math.ceil(ymax/10)*10;
+  let y=12, out="";
+  f.series.forEach(s=>{
+    const base=y+H, ys=v=>base - v/top*H;
+    out+=`<line class="axis" x1="${padL-8}" y1="${y}" x2="${padL-8}" y2="${base}"/>`;
+    for(let t=0;t<=top;t+=10) out+=`<line class="axis" x1="${padL-13}" y1="${ys(t)}" x2="${padL-8}" y2="${ys(t)}"/><text x="${padL-17}" y="${ys(t)+4}" font-size="11" text-anchor="end">${t}</text>`;
+    s.counts.forEach((c,j)=>{const a=s.start+j*s.width; out+=`<rect class="b" x="${scale(a)}" y="${ys(c)}" width="${scale(a+s.width)-scale(a)}" height="${base-ys(c)}"/>`;});
+    out+=axis(null,padL-8,W-padR+4,base,f.min,f.max,f.step,scale);
+    out+=`<text x="${(padL+W-padR)/2}" y="${base+36}" font-size="13" font-weight="700" text-anchor="middle">${s.label}</text>`;
+    out+=`<text transform="translate(14 ${y+H/2}) rotate(-90)" font-size="12" text-anchor="middle">${f.ylabel}</text>`;
+    y = base + 56;
+  });
+  return `<svg viewBox="0 0 ${W} ${y}" width="${W}" role="img" aria-label="Histograms of ${f.series.map(s=>s.label).join(' and ')}">${out}</svg>`;
+}
+/* Normal curve with 7 tick labels, one standard deviation apart (mean in the middle) */
+function curveSVG(f){
+  const W=320, pad=26, base=112, H=98, sd=(W-2*pad)/6, x=z=>W/2+z*sd;
+  let d="", out="";
+  for(let z=-3.4;z<=3.4001;z+=0.1) d+=`${d?"L":"M"}${x(z).toFixed(1)} ${(base-2-H*Math.exp(-z*z/2)).toFixed(1)}`;
+  out+=`<path class="curve" d="${d}"/><line class="axis" x1="${x(-3.45)}" y1="${base}" x2="${x(3.45)}" y2="${base}"/>`;
+  f.ticks.forEach((t,k)=>{ out+=`<line class="axis" x1="${x(k-3)}" y1="${base}" x2="${x(k-3)}" y2="${base+5}"/><text x="${x(k-3)}" y="${base+19}" font-size="12.5" text-anchor="middle">${t.toFixed(3)}</text>`; });
+  out+=`<text x="${W/2}" y="${base+38}" font-size="13" text-anchor="middle">${f.xlabel}</text>`;
+  return `<svg viewBox="0 0 ${W} ${base+44}" width="${W}" role="img" aria-label="Normal curve centered at ${f.ticks[3]}, with tick marks at ${f.ticks.join(', ')}">${out}</svg>`;
+}
+function figHTML(f, compact){ if(!f) return ""; return `<div class="fig">${f.type==="dot"?dotSVG(f,compact):f.type==="curve"?curveSVG(f):histSVG(f)}</div>`; }
+
+/* ---------- sidebar ---------- */
+function renderSide(){
+  let html="";
+  for(const t of TOPIC_IDS){
+    const idx = QUESTIONS.map((q,i)=>q.topic==t?i:-1).filter(i=>i>=0);
+    const done = idx.filter(i=>state.answers[i]).length, ok = idx.filter(i=>state.answers[i]?.ok).length;
+    html+=`<section class="topic"><h2>${TOPICS[t].name}<small>${done} of ${idx.length} answered, ${ok} correct</small></h2><div class="grid">`;
+    idx.forEach(i=>{
+      const a=state.answers[i]; const cls=["qb"]; let lab=`Question ${i+1}`;
+      if(a){cls.push(a.ok?"ok":"no"); lab+=a.ok?", correct":", incorrect";} else lab+=", not answered";
+      if(QUESTIONS[i].new) cls.push("new");
+      if(state.view==="q" && i===state.i) cls.push("cur");
+      html+=`<button class="${cls.join(" ")}" data-go="${i}" aria-label="${lab}" ${state.view==="q"&&i===state.i?'aria-current="true"':''}>${i+1}</button>`;
+    });
+    html+=`</div></section>`;
+  }
+  $("#topics").innerHTML=html;
+  const n=Object.keys(state.answers).length, ok=Object.values(state.answers).filter(a=>a.ok).length;
+  $("#scoreBig").textContent=`${ok}/${n}`;
+  $("#scoreSmall").textContent=`correct out of ${n} answered, ${QUESTIONS.length} questions in all`;
+}
+
+/* ---------- question view ---------- */
+function renderQ(){
+  const q=QUESTIONS[state.i], a=state.answers[state.i];
+  const hasOptFigs=q.opts.some(o=>o.fig);
+  const firstOfTopic = QUESTIONS.findIndex(x=>x.topic===q.topic);
+  const topicCount = QUESTIONS.filter(x=>x.topic===q.topic).length;
+  let html=`<article class="card"><div class="qhead"><div class="qnum">Question ${state.i+1}<em>${TOPICS[q.topic].short}, ${state.i-firstOfTopic+1} of ${topicCount}</em></div><div class="src">${q.src}</div></div>`;
+  html+=`<p class="stem">${q.stem}</p>${figHTML(q.fig)}`;
+  html+=`<ul class="opts ${hasOptFigs?'figs':''}" role="list">`;
+  q.opts.forEach((o,k)=>{
+    const cls=["opt"];
+    if(a){ if(k===q.ans) cls.push("right"); else if(k===a.choice) cls.push("wrong"); }
+    else if(state.picked===k) cls.push("picked");
+    html+=`<li><button class="${cls.join(" ")}" data-pick="${k}" ${a?"disabled":""} aria-pressed="${(a?a.choice:state.picked)===k}"><span class="letter">${L[k]}</span><span class="otext">${o.t}${o.fig?figHTML(o.fig,true):""}</span></button></li>`;
+  });
+  html+=`</ul>`;
+  if(a){
+    if(a.ok) html+=`<div class="fb ok" role="status"><h3>Correct. The answer is ${L[q.ans]}.</h3><p>${q.exp}</p></div>`;
+    else html+=`<div class="fb no" role="status"><h3>Not quite. You chose ${L[a.choice]}; the answer is ${L[q.ans]}.</h3>${q.opts[a.choice].why?`<p class="why">${q.opts[a.choice].why}</p>`:""}<p>${q.exp}</p></div>`;
+  }
+  html+=`<div class="actions"><button class="btn ghost" data-nav="-1" ${state.i===0?"disabled":""}>Previous</button><div class="r">`;
+  if(!a) html+=`<button class="btn" id="checkBtn" ${state.picked===null?"disabled":""}>Check answer</button>`;
+  html+= state.i<QUESTIONS.length-1 ? `<button class="btn ${a?'':'ghost'}" data-nav="1">Next</button>` : `<button class="btn maize" id="resultsBtn2">See results</button>`;
+  html+=`</div></div></article>`;
+  $("#main").innerHTML=html; math($("#main"));
+}
+
+/* ---------- results view ---------- */
+function renderResults(){
+  const n=Object.keys(state.answers).length, ok=Object.values(state.answers).filter(a=>a.ok).length;
+  let html=`<article class="card results"><h2>Your results</h2><p class="muted">${n} of ${QUESTIONS.length} questions answered. Only your first answer to each question counts.</p>`;
+  html+=`<table class="rt"><thead><tr><th>Topic</th><th>Correct</th><th style="width:30%"></th></tr></thead><tbody>`;
+  for(const t of TOPIC_IDS){
+    const idx=QUESTIONS.map((q,i)=>q.topic==t?i:-1).filter(i=>i>=0);
+    const d=idx.filter(i=>state.answers[i]).length, c=idx.filter(i=>state.answers[i]?.ok).length;
+    html+=`<tr><td>${TOPICS[t].name}</td><td class="n">${c} of ${d} answered (${idx.length} total)</td><td><div class="bar"><div style="width:${d?c/d*100:0}%"></div></div></td></tr>`;
+  }
+  html+=`<tr><td><strong>All topics</strong></td><td class="n"><strong>${ok} of ${n}${n?` (${Math.round(ok/n*100)}%)`:""}</strong></td><td><div class="bar"><div style="width:${n?ok/n*100:0}%"></div></div></td></tr></tbody></table>`;
+  const missed=Object.keys(state.answers).map(Number).filter(i=>!state.answers[i].ok).sort((a,b)=>a-b);
+  const skipped=QUESTIONS.map((q,i)=>i).filter(i=>!state.answers[i]);
+  if(missed.length){
+    html+=`<h3>Questions to review</h3><ul class="missed">`+missed.map(i=>`<li><button data-go="${i}">Question ${i+1}: ${TOPICS[QUESTIONS[i].topic].short}. You chose ${L[state.answers[i].choice]}, the answer is ${L[QUESTIONS[i].ans]}.</button></li>`).join("")+`</ul>`;
+    html+=`<div class="actions"><span class="muted">Clear your answers to just these questions and try them again.</span><button class="btn" id="retryBtn">Retry missed questions</button></div>`;
+  } else if(n) html+=`<p>No missed questions so far.</p>`;
+  if(skipped.length) html+=`<p class="muted" style="margin-top:18px">Not answered yet: ${skipped.map(i=>`<button class="btn ghost" style="padding:2px 9px;margin:2px" data-go="${i}">${i+1}</button>`).join("")}</p>`;
+  html+=`</article>`;
+  $("#main").innerHTML=html;
+}
+
+function render(){ renderSide(); state.view==="q"?renderQ():renderResults(); save(); }
+function go(i){ state.i=Math.max(0,Math.min(QUESTIONS.length-1,i)); state.view="q"; state.picked=null; render(); $("#main").scrollIntoView({block:"start",behavior:"auto"}); }
+function check(){
+  if(state.picked===null || state.answers[state.i]) return;
+  state.answers[state.i]={choice:state.picked, ok: state.picked===QUESTIONS[state.i].ans};
+  state.picked=null; render();
+  const fb=document.querySelector(".fb"); if(fb) fb.scrollIntoView({block:"nearest"});
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button"); if(!t) return;
+  if(t.dataset.go!==undefined) return go(+t.dataset.go);
+  if(t.dataset.pick!==undefined && !state.answers[state.i]){ state.picked=+t.dataset.pick; renderQ(); document.querySelector(`[data-pick="${state.picked}"]`)?.focus(); return; }
+  if(t.dataset.nav) return go(state.i+ +t.dataset.nav);
+  if(t.id==="checkBtn") return check();
+  if(t.id==="resultsBtn"||t.id==="resultsBtn2"){ state.view="results"; render(); return; }
+  if(t.id==="retryBtn"){ Object.keys(state.answers).forEach(k=>{ if(!state.answers[k].ok) delete state.answers[k]; }); const first=QUESTIONS.findIndex((q,i)=>!state.answers[i]); go(first<0?0:first); return; }
+  if(t.id==="resetBtn"){ if(confirm("Clear all of your answers and start over?")){ state.answers={}; try{ if(canSave) localStorage.removeItem(STORE_KEY);}catch(e){} go(0);} }
+});
+document.addEventListener("keydown",e=>{
+  if(state.view!=="q" || e.metaKey||e.ctrlKey||e.altKey) return;
+  const k=e.key.toUpperCase();
+  if("ABCD".includes(k) && k.length===1 && !state.answers[state.i]){ state.picked=L.indexOf(k); renderQ(); }
+  else if(e.key==="Enter" && state.picked!==null && !state.answers[state.i] && !(e.target.closest&&e.target.closest("button"))){ e.preventDefault(); check(); }
+  else if(e.key==="ArrowRight") go(state.i+1);
+  else if(e.key==="ArrowLeft") go(state.i-1);
+});
+window.addEventListener("load",()=>{ if(state.view==="q") math($("#main")); });
+document.title = CONFIG.title + ": Multiple-Choice Review";
+$("#appTitle").textContent = CONFIG.title;
+$("#appSub").textContent = CONFIG.subtitle;
+$("#legendText").textContent = CONFIG.legend;
+if (!QUESTIONS.some(q => q.new)) document.querySelector(".legend").style.display = "none";
+loadSaved();
+render();
+</script>
+</body>
+</html>
